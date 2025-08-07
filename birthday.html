@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday,My Thango💙</title>
+</head>
+<body>
+    <div class="container">
+        <div class="scroll-text">Love you so much di kutty...😘💙💋🥰</div>
+        <h1>Happy Birthday My Thango💙</h1>
+        <p class="quote">"You make my world brighter just by being in it."</p>
+        <div class="gallery">
+            <img src="1000077471.jpg" alt="Her" >
+            <img src="1000077472.jpg" alt="Her" >
+            <img src="1000077473.jpg" alt="Her" >
+           <!-- <img src="1000077474.jpg" alt="Her">-->
+            <img src="1000077475.jpg" alt="Her" >
+            <img src="1000077476.jpg" alt="Her" >
+            <img src="1000077477.jpg" alt="Her" >
+            <img src="1000077478.jpg" alt="Her" >
+            <img src="1000077470.jpg" alt="Her" >
+        </div>
+        <div class="surprise-container">
+            <button onclick="revealSurprise()">Tap for a surprise </button>
+            <img id="surpriseImage" src="1000077479.jpg" alt="surprise" style="display:none">
+        </div>
+        <button onclick="showMoreQuotes()">More Wishes</button>
+        <div id="moreQuotes" class="hidden"></div>
+        <div class="scroll-text">Happy Birthday En Pondatiii...😘</div>
+    </div>
+    <style>
+        body{
+            background: linear-gradient(to right,#ffecd2,#fcb69f);
+            font-family: 'Pacifico',cursive;
+            text-align: center;
+            padding: 2rem;
+            color: #333;
+        }
+        .container{
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 020px rgba(0, 0, 0, 0.1);
+        }
+        h1{
+            color: #e91e63;
+            font-size: 2.5rem;
+        }
+        .quote{
+            font-style: italic;
+            margin: 1rem 0;
+        }
+        @keyframes bounceIn{
+            0% { transform: scale(0.5); opacity: 0;}
+            60% { transform: scale(1.2); opacity: 1;}
+            80% { transform: scale(0.9);}
+            100% { transform: scale(1);}
+        }
+      /*  .gallery{
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }*/
+        .gallery img{
+            width: 200px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            animation: bounceIn 0.6s ease;
+        }
+        .gallery img:hover{
+            transform: scale(1.05);
+        }
+        button{
+            background-color: #e91e63;
+            color:white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        button:hover{
+            background-color: #d81b60;
+        }
+        .hidden{
+            display: none;
+            margin-top: 1rem;
+        }
+        /*Surprise Container*/
+        .surprise-container{
+            margin-top: 2rem;
+            text-align: center;
+        }
+        #surpriseImage{
+            margin-top: 1rem;
+            max-width: 90%;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            animation:fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn{
+            from{ opacity: 0; transform: scale(0.8);}
+            to{ opacity:1; transform: scale(1);}
+        }
+        /*Mobile responsive */
+        @media(max-width:600px){
+            h1{
+                font-size: 1.5rem;
+            }
+            .gallery img{
+                width: 80%;
+            }
+            .gift-box{
+                font-size: 3rem;
+            }
+            button{
+                width: 100%;
+            }
+            .container{
+                padding:1rem;
+            }
+        }
+        /*Scroll text*/
+        .scroll-text{
+            white-space: nowrap;
+            overflow: hidden;
+            display: block;
+            font-size: 24px;
+            font-family: 'Pacifico',cursive;
+            color: #ff4081;
+            animation: scrollLeftRight 10s linear infinite;
+        }
+        @keyframes scrollLeftRight{
+            0% { transform: translateX(-100%);}
+            100% { transform: translateX(100%);}
+        }
+    </style>
+    <script>
+        function showMoreQuotes(){
+            var quotes = [ "Happy birthday, my love! You make every day brighter😘💙." ,
+            "Wishing you a day as wonderful as you are, sweetheart.🥰💙" , 
+            "Happy birthday to the most beautiful girl I know, inside and out.😍💙", 
+            "You're the reason I smile every day.🤞💙",
+            "May your birthday be as beautiful and radiant as your soul.🎉💙",
+            "Every moment with you is a gift I cherish.💙💋",
+            "You're not just special today,you're special every day.💙💙💋💋"];
+            var container=document.getElementById("moreQuotes");
+            if(container){
+                var html="";
+                for(var i=0;i<quotes.length;i++){
+                    html+="<p>\"" + quotes[i] + "\"</p>";
+                }
+                container.innerHTML=html;
+                container.classList.remove("hidden");
+            }
+            else{
+                console.error("Element with ID 'moreQuotes' not found.");
+            }
+            document.querySelector("button").style.display="none";
+        }
+        function revealSurprise(){
+            const img=document.getElementById("surpriseImage");
+            img.style.display="block";
+        }
+    </script>
+</body>
+</html>
